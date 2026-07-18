@@ -31,6 +31,8 @@ open ~/Applications/AudioSwitcher.app
 
 ログイン時に自動起動させる場合は、システム設定 → 一般 → ログイン項目 に `AudioSwitcher.app` を追加する。
 
+なお、アプリ起動中に再ビルドした場合、動いているのは古いバイナリのまま。メニューの「AudioSwitcher を終了」で終了してから起動し直すと新しいビルドが反映される。
+
 ## 仕組み
 
 - **AppKit（NSStatusItem）** でメニューバー常駐UIを構成

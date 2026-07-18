@@ -28,6 +28,10 @@ enum AudioOutput {
             AudioObjectID(kAudioObjectSystemObject), &address, 0, nil, &size, &ids
         ) == noErr else { return [] }
 
+        // サイズ取得後にデバイスが減った場合、末尾に無効なID(0)が残るため
+        // 実際に返却されたサイズまで切り詰める
+        ids = Array(ids.prefix(Int(size) / MemoryLayout<AudioDeviceID>.size))
+
         return ids.compactMap { id in
             guard hasOutputStreams(id), let name = deviceName(id) else { return nil }
             return AudioDevice(id: id, name: name)
