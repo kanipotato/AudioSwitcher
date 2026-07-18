@@ -7,7 +7,7 @@
     <key>CFBundleDisplayName</key>
     <string>AudioSwitcher</string>
     <key>CFBundleIdentifier</key>
-    <string>local.kazu.audioswitcher</string>
+    <string>io.github.kanipotato.audioswitcher</string>
     <key>CFBundleVersion</key>
     <string>1.0</string>
     <key>CFBundleShortVersionString</key>
