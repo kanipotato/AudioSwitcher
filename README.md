@@ -29,7 +29,37 @@ macOSのメニューバーからサウンド出力デバイスをワンクリッ
 open ~/Applications/AudioSwitcher.app
 ```
 
-ログイン時に自動起動させる場合は、システム設定 → 一般 → ログイン項目 に `AudioSwitcher.app` を追加する。
+ログイン時に自動起動させる場合は、以下のどちらかで設定する。
+
+**方法1: システム設定から追加**（GUIで完結、手軽）
+
+システム設定 → 一般 → ログイン項目 に `AudioSwitcher.app` を追加する。
+
+**方法2: LaunchAgentを登録**（スクリプトで再現可能、複数台への展開向き）
+
+```sh
+cat > ~/Library/LaunchAgents/io.github.kanipotato.audioswitcher.plist <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>io.github.kanipotato.audioswitcher</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>$HOME/Applications/AudioSwitcher.app/Contents/MacOS/AudioSwitcher</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>
+EOF
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.github.kanipotato.audioswitcher.plist
+```
+
+ログイン時に自動起動するようになるほか、上のコマンドを実行した時点でもすぐに起動する。解除する場合は `launchctl bootout gui/$(id -u)/io.github.kanipotato.audioswitcher` を実行してから `~/Library/LaunchAgents/io.github.kanipotato.audioswitcher.plist` を削除する。
 
 なお、アプリ起動中に再ビルドした場合、動いているのは古いバイナリのまま。メニューの「AudioSwitcher を終了」で終了してから起動し直すと新しいビルドが反映される。
 
