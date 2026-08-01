@@ -6,10 +6,9 @@ cd "$(dirname "$0")"
 APP="build/AudioSwitcher.app"
 mkdir -p "$APP/Contents/MacOS"
 
-swiftc -O -swift-version 5 \
-    -framework Cocoa -framework CoreAudio \
-    main.swift -o "$APP/Contents/MacOS/AudioSwitcher"
+swift build -c release
 
+cp ".build/release/AudioSwitcher" "$APP/Contents/MacOS/AudioSwitcher"
 cp Info.plist "$APP/Contents/Info.plist"
 
 # ad-hoc署名（未署名だとmacOSが起動を渋ることがあるため）
